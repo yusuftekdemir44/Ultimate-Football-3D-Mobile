@@ -1,0 +1,11 @@
+{
+  "team": "Example FC",
+  "league": "League",
+  "kit": {
+    "home": "#123456",
+    "away": "#FFFFFF",
+    "keeper": "#FFCC00"
+  },
+  "formation": "4-3-3",
+  "players": []
+}

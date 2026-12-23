@@ -1,0 +1,11 @@
+# Dürüst eksik listesi — tam oyun için gerekenler
+- Gerçek 3D futbolcu ve kaleci modelleri, rig ve yüzler
+- Futbol animasyonları: idle, koşu, sprint, pas, şut, top kontrolü, müdahale, sevinç, kaleci dalışı
+- Tam top-ayak etkileşimi, animasyon geçişleri, çarpışma ve fizik tuning
+- Taktiksel 11v11 AI: takım şekli, savunma çizgisi, pres, pas kararı, koşu, markaj
+- Hakem, faul, taç, korner, ofsayt, penaltı ve VAR benzeri maç kuralları
+- Kariyer, lig fikstürü, turnuva, transfer, kayıt/yükleme
+- Gerçek kulüp ve oyuncu verileri, lisanslı armalar/formalar
+- Stadyum modelleri, taraftar çeşitleri, pankartlar, bayraklar, animasyonlu tribün
+- Spiker, tezahürat, top ve maç sesleri
+- Unity sahneleri, UI görsel tasarımı, cihaz optimizasyonu, QA ve mağaza paketleme

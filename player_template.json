@@ -1,0 +1,14 @@
+{
+  "name": "Placeholder Player",
+  "position": "CM",
+  "shirtNumber": 8,
+  "overall": 75,
+  "attributes": {
+    "pace": 70,
+    "shooting": 65,
+    "passing": 78,
+    "dribbling": 75,
+    "defending": 60,
+    "physical": 70
+  }
+}

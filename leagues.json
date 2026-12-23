@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Premier League",
+    "country": "England",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "LaLiga",
+    "country": "Spain",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "Serie A",
+    "country": "Italy",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "Bundesliga",
+    "country": "Germany",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "Ligue 1",
+    "country": "France",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "Süper Lig",
+    "country": "Türkiye",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "Eredivisie",
+    "country": "Netherlands",
+    "teamCount": "populate with verified roster data"
+  },
+  {
+    "name": "Primeira Liga",
+    "country": "Portugal",
+    "teamCount": "populate with verified roster data"
+  }
+]
