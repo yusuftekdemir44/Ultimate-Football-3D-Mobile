@@ -1,1 +1,447 @@
 
+
+<!DOCTYPE html>
+
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1,user-scalable=no">
+
+<title>Ultimate 3D Football</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{overflow:hidden;background:#111;font-family:Arial}
+
+canvas{display:block}
+
+#score{position:absolute;top:15px;left:50%;transform:translateX(-50%);color:white;background:#111c;padding:12px 24px;border-radius:10px;font-size:22px;font-weight:bold}
+
+#joy{position:absolute;bottom:25px;left:25px;width:125px;height:125px;background:#ffffff35;border:2px solid #ffffff80;border-radius:50%;touch-action:none}
+
+#stick{position:absolute;left:35px;top:35px;width:50px;height:50px;background:#ffffffa0;border-radius:50%}
+
+.btn{position:absolute;bottom:35px;border:2px solid white;border-radius:50%;width:75px;height:75px;color:white;font-weight:bold;font-size:18px;touch-action:none}
+
+#shot{right:25px;background:#df2828}
+
+#pass{right:110px;background:#167ddd}
+
+#info{position:absolute;top:65px;width:100%;text-align:center;color:white}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="score">YT FC 0 - 0 CPU FC</div>
+
+<div id="info">3D FUTBOL</div>
+
+<div id="joy"><div id="stick"></div></div>
+
+<button class="btn" id="pass">PAS</button>
+
+<button class="btn" id="shot">ŞUT</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+
+const scene=new THREE.Scene();
+
+scene.background=new THREE.Color(0x87ceeb);
+
+scene.fog=new THREE.Fog(0x87ceeb,35,100);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,200);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+
+renderer.setSize(innerWidth,innerHeight);
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+renderer.shadowMap.enabled=true;
+
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+renderer.outputEncoding=THREE.sRGBEncoding;
+
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x315522,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2);
+
+sun.position.set(-15,30,15);
+
+sun.castShadow=true;
+
+scene.add(sun);
+
+const grass=new THREE.Mesh(
+
+new THREE.PlaneGeometry(60,90),
+
+new THREE.MeshStandardMaterial({color:0x197a32})
+
+);
+
+grass.rotation.x=-Math.PI/2;
+
+grass.position.y=-.1;
+
+grass.receiveShadow=true;
+
+scene.add(grass);
+
+for(let i=0;i<9;i++){
+
+const stripe=new THREE.Mesh(
+
+new THREE.PlaneGeometry(60,10),
+
+new THREE.MeshBasicMaterial({color:i%2?0x197a32:0x238b3d})
+
+);
+
+stripe.rotation.x=-Math.PI/2;
+
+stripe.position.set(0,0,i*10-40);
+
+scene.add(stripe);
+
+}
+
+function line(x,z,w,h){
+
+const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+
+new THREE.MeshBasicMaterial({color:0xffffff}));
+
+m.rotation.x=-Math.PI/2;
+
+m.position.set(x,.03,z);
+
+scene.add(m);
+
+}
+
+line(0,-45,60,.15);
+
+line(0,45,60,.15);
+
+line(-30,0,.15,90);
+
+line(30,0,.15,90);
+
+line(0,0,.15,90);
+
+line(0,-30,20,.15);
+
+line(0,30,20,.15);
+
+line(-20,0,.15,30);
+
+line(20,0,.15,30);
+
+const circle=new THREE.Mesh(
+
+new THREE.RingGeometry(9.8,10,.64),
+
+new THREE.MeshBasicMaterial({color:"white",side:THREE.DoubleSide})
+
+);
+
+circle.rotation.x=-Math.PI/2;
+
+circle.position.y=.04;
+
+scene.add(circle);
+
+function goal(z,color){
+
+const mat=new THREE.MeshStandardMaterial({color});
+
+const post=new THREE.Mesh(new THREE.BoxGeometry(.25,3,.25),mat);
+
+const bar=new THREE.Mesh(new THREE.BoxGeometry(8,.25,.25),mat);
+
+for(let x of [-4,4]){
+
+post.position.set(x,1.5,z);
+
+scene.add(post);
+
+}
+
+bar.position.set(0,3,z);
+
+scene.add(bar);
+
+}
+
+goal(-45,0xffffff);
+
+goal(45,0xffffff);
+
+function makePlayer(x,z,color,number){
+
+const group=new THREE.Group();
+
+const mat=new THREE.MeshStandardMaterial({color});
+
+const skin=new THREE.MeshStandardMaterial({color:0xd8a078});
+
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.55,.7,1.6,12),mat);
+
+body.position.y=2;
+
+group.add(body);
+
+const head=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),skin);
+
+head.position.y=3.05;
+
+group.add(head);
+
+for(let s of [-1,1]){
+
+const leg=new THREE.Mesh(new THREE.CylinderGeometry(.2,.25,1.1,10),mat);
+
+leg.position.set(s*.3,.7,0);
+
+group.add(leg);
+
+const arm=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,1,10),skin);
+
+arm.position.set(s*.75,2,0);
+
+group.add(arm);
+
+}
+
+group.position.set(x,0,z);
+
+scene.add(group);
+
+return group;
+
+}
+
+const player=makePlayer(0,15,0x1666ff,10);
+
+const teammate=makePlayer(-10,10,0x1666ff,7);
+
+const enemy=makePlayer(5,-15,0xff3333,9);
+
+const enemy2=makePlayer(-8,-20,0xff3333,11);
+
+const ball=new THREE.Mesh(
+
+new THREE.SphereGeometry(.5,24,24),
+
+new THREE.MeshStandardMaterial({color:0xffffff})
+
+);
+
+ball.position.set(0,.5,14);
+
+scene.add(ball);
+
+let bx=0,bz=0;
+
+let vx=0,vz=0;
+
+let joyX=0,joyY=0;
+
+let a=0,b=0;
+
+function updateScore(){
+
+document.getElementById("score").textContent=
+
+"YT FC "+a+" - "+b+" CPU FC";
+
+}
+
+function reset(){
+
+ball.position.set(0,.5,0);
+
+player.position.set(0,0,15);
+
+vx=0;vz=0;
+
+}
+
+function kick(power){
+
+const dx=ball.position.x-player.position.x;
+
+const dz=ball.position.z-player.position.z;
+
+const d=Math.sqrt(dx*dx+dz*dz);
+
+if(d<3){
+
+vx=joyX*.5;
+
+vz=-power;
+
+}
+
+}
+
+document.getElementById("shot").ontouchstart=e=>{
+
+e.preventDefault();kick(1.5);
+
+};
+
+document.getElementById("shot").onmousedown=()=>kick(1.5);
+
+document.getElementById("pass").ontouchstart=e=>{
+
+e.preventDefault();kick(.7);
+
+};
+
+document.getElementById("pass").onmousedown=()=>kick(.7);
+
+const joy=document.getElementById("joy");
+
+const stick=document.getElementById("stick");
+
+function moveJoy(e){
+
+const r=joy.getBoundingClientRect();
+
+let x=e.clientX-r.left-62.5;
+
+let y=e.clientY-r.top-62.5;
+
+const d=Math.hypot(x,y);
+
+if(d>40){x=x/d*40;y=y/d*40}
+
+joyX=x/40;
+
+joyY=y/40;
+
+stick.style.left=35+x+"px";
+
+stick.style.top=35+y+"px";
+
+}
+
+joy.addEventListener("pointerdown",e=>{
+
+joy.setPointerCapture(e.pointerId);moveJoy(e);
+
+});
+
+joy.addEventListener("pointermove",e=>{
+
+if(joy.hasPointerCapture(e.pointerId))moveJoy(e);
+
+});
+
+joy.addEventListener("pointerup",()=>{
+
+joyX=0;joyY=0;
+
+stick.style.left="35px";
+
+stick.style.top="35px";
+
+});
+
+function animate(){
+
+requestAnimationFrame(animate);
+
+player.position.x+=joyX*.22;
+
+player.position.z+=joyY*.22;
+
+player.position.x=Math.max(-28,Math.min(28,player.position.x));
+
+player.position.z=Math.max(-43,Math.min(43,player.position.z));
+
+player.rotation.y=Math.atan2(joyX,-joyY);
+
+if(Math.hypot(ball.position.x-player.position.x,
+
+ball.position.z-player.position.z)<2){
+
+ball.position.x=player.position.x;
+
+ball.position.z=player.position.z-1.2;
+
+}
+
+ball.position.x+=vx;
+
+ball.position.z+=vz;
+
+vx*=.97;vz*=.97;
+
+if(ball.position.x>29||ball.position.x<-29)vx*=-1;
+
+enemy.position.x+=Math.sin(Date.now()*.001)*.03;
+
+enemy.position.z+=.02;
+
+if(ball.position.z<-44){
+
+a++;updateScore();reset();
+
+}
+
+if(ball.position.z>44){
+
+b++;updateScore();reset();
+
+}
+
+camera.position.set(
+
+player.position.x*.5,
+
+8,
+
+player.position.z+12
+
+);
+
+camera.lookAt(player.position.x,1,player.position.z-8);
+
+renderer.render(scene,camera);
+
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+
+camera.aspect=innerWidth/innerHeight;
+
+camera.updateProjectionMatrix();
+
+renderer.setSize(innerWidth,innerHeight);
+
+});
+
+</script>
+
+</body>
+
+</html>
