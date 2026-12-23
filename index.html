@@ -442,6 +442,97 @@ renderer.setSize(innerWidth,innerHeight);
 
 </script>
 
-</body>
+</ <div id="teamMenu" style="
+position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+background:#111e;color:white;padding:20px;border-radius:15px;
+width:90%;max-width:400px;max-height:80vh;overflow:auto;
+font-family:Arial;z-index:999">
+
+<h2>⚽ LİG SEÇ</h2>
+
+<select id="league" style="width:100%;padding:12px;margin:10px 0">
+<option>Premier League</option>
+<option>La Liga</option>
+<option>Serie A</option>
+<option>Bundesliga</option>
+<option>Ligue 1</option>
+<option>Süper Lig</option>
+</select>
+
+<h3>Takımını seç</h3>
+
+<select id="team" style="width:100%;padding:12px;margin:10px 0"></select>
+
+<button onclick="startMatch()" style="
+width:100%;padding:15px;background:#168cff;color:white;
+border:0;border-radius:10px;font-size:18px">
+MAÇA BAŞLA
+</button>
+</div>
+
+<script>
+const leagues = {
+"Premier League": [
+"Arsenal","Aston Villa","Bournemouth","Brentford",
+"Brighton","Chelsea","Coventry City","Crystal Palace",
+"Everton","Fulham","Hull City","Ipswich Town",
+"Leeds United","Liverpool","Manchester City",
+"Manchester United","Newcastle United","Nottingham Forest",
+"Sunderland","Tottenham Hotspur"
+],
+"La Liga": [
+"Athletic Bilbao","Atletico Madrid","Barcelona",
+"Osasuna","Celta Vigo","Alaves","Elche","Getafe",
+"Levante","Malaga","Racing Santander","Rayo Vallecano",
+"Deportivo La Coruna","Espanyol","Real Betis",
+"Real Madrid","Real Sociedad","Sevilla","Valencia","Villarreal"
+],
+"Serie A": [
+"AC Milan","Monza","AS Roma","Atalanta","Bologna",
+"Cagliari","Como","Fiorentina","Frosinone","Genoa",
+"Inter","Juventus","Lazio","Napoli","Parma",
+"Sassuolo","Torino","Udinese","Lecce","Venezia"
+],
+"Bundesliga": [
+"Koln","Union Berlin","Bayer Leverkusen","Bayern Munich",
+"Borussia Dortmund","Gladbach","Frankfurt","Augsburg",
+"Schalke","Hamburg","Mainz","RB Leipzig","Freiburg",
+"Paderborn","Elversberg","Hoffenheim","Stuttgart","Werder Bremen"
+],
+"Ligue 1": [
+"Auxerre","Angers","Monaco","Troyes","Lorient",
+"Le Havre","Le Mans","Lille","Nice","Marseille",
+"Lyon","Paris FC","PSG","Lens","Strasbourg",
+"Brest","Rennes","Toulouse"
+],
+"Süper Lig": [
+"Alanyaspor","Amedspor","Başakşehir","Beşiktaş",
+"Çaykur Rizespor","Çorum FK","Erzurumspor",
+"Eyüpspor","Fenerbahçe","Galatasaray","Gaziantep FK",
+"Gençlerbirliği","Göztepe","Kasımpaşa","Kocaelispor",
+"Konyaspor","Samsunspor","Trabzonspor"
+]
+};
+
+function loadTeams(){
+const league=document.getElementById("league").value;
+const team=document.getElementById("team");
+team.innerHTML="";
+leagues[league].forEach(name=>{
+const opt=document.createElement("option");
+opt.textContent=name;
+team.appendChild(opt);
+});
+}
+
+document.getElementById("league").onchange=loadTeams;
+loadTeams();
+
+function startMatch(){
+const selected=document.getElementById("team").value;
+document.getElementById("teamMenu").style.display="none";
+document.getElementById("info").textContent=selected+" MAÇI";
+}
+</script>body>
 
 </html>
